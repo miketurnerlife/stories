@@ -98,20 +98,10 @@ h1 {
 
 /* Video spot */
 .video {
-  position: relative; aspect-ratio: 16 / 9; max-width: 100%;
-  background: var(--tint); border: 1px dashed var(--rule); border-radius: 6px;
-  display: grid; place-items: center; text-align: center; padding: 1rem;
-  margin-bottom: 2.5rem;
+  aspect-ratio: 16 / 9; max-width: 100%; margin-bottom: 2.5rem;
+  border-radius: 6px; overflow: hidden; background: #000; border: 1px solid var(--rule);
 }
-.video .play {
-  width: 64px; height: 64px; border-radius: 50%; background: var(--accent);
-  display: grid; place-items: center; margin: 0 auto 0.75rem;
-}
-.video .play::after {
-  content: ""; border-left: 18px solid var(--accent-ink);
-  border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px;
-}
-.video p { margin: 0; font-family: var(--f-display); font-size: var(--step--1); color: var(--muted); }
+.video video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Then / Now stubs */
 .stubs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 3rem; }
@@ -249,12 +239,10 @@ footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-hei
     </div>
     <p class="lede">I asked KC, one of my investing partners, if I could share his story, because it shows you what I can do for my partners better than anything else. He said yes.</p>
 
-    <!-- VIDEO SPOT. On the live site, replace this block with the video embed. -->
-    <div class="video" role="img" aria-label="Video coming soon">
-      <div>
-        <div class="play" aria-hidden="true"></div>
-        <p>Video coming soon &middot; about 60 seconds</p>
-      </div>
+    <div class="video">
+      <video controls playsinline preload="metadata" poster="kc-intro-poster.jpg" width="1280" height="720">
+        <source src="kc-intro.mp4" type="video/mp4">
+      </video>
     </div>
 
     <div class="stubs">

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>KC's Fourplex Story</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How one Boise-area landlord sold his fourplex and earned more each month from ten homes he never has to fix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: one reading column, like a long letter, broken by two "statement" pieces
+   (then/now stubs and the deposit ledger) and a sign-up card at the end. */
+:root {
+  --bg: #f5f6f2;          /* sage-tinted paper */
+  --surface: #ffffff;
+  --ink: #1d2a25;         /* deep sagebrush */
+  --muted: #5b6862;
+  --rule: #d9ded6;
+  --accent: #2c6a57;      /* river green */
+  --accent-ink: #ffffff;
+  --ochre: #a9782a;       /* foothill grass, used for money only */
+  --tint: #e8efe9;
+
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1.125rem;
+  --step-1: 1.35rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2.1rem, 5vw, 3.1rem);
+  --measure: 40rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111714; --surface: #18201c; --ink: #e6ece8; --muted: #9eaaa4;
+    --rule: #2b3631; --accent: #78c0a6; --accent-ink: #0f1613; --ochre: #d8ad5c; --tint: #1d2924;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111714; --surface: #18201c; --ink: #e6ece8; --muted: #9eaaa4;
+  --rule: #2b3631; --accent: #78c0a6; --accent-ink: #0f1613; --ochre: #d8ad5c; --tint: #1d2924;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wide { max-width: 48rem; }
+
+/* Header */
+.masthead { padding-block: 2.5rem 0; }
+.eyebrow {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+h1 {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--step-3);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0 0 1.5rem;
+}
+.byline { display: flex; gap: 0.9rem; align-items: center; margin: 0 0 1.75rem; }
+.avatar {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--tint); color: var(--accent);
+  display: block; object-fit: cover;
+  border: 1px solid var(--rule);
+}
+.byline p { margin: 0; font-size: var(--step--1); color: var(--muted); line-height: 1.4; }
+.byline strong { color: var(--ink); font-weight: 600; }
+.lede { font-size: var(--step-1); line-height: 1.5; margin: 0 0 2rem; }
+
+/* Video spot */
+.video {
+  position: relative; aspect-ratio: 16 / 9; max-width: 100%;
+  background: var(--tint); border: 1px dashed var(--rule); border-radius: 6px;
+  display: grid; place-items: center; text-align: center; padding: 1rem;
+  margin-bottom: 2.5rem;
+}
+.video .play {
+  width: 64px; height: 64px; border-radius: 50%; background: var(--accent);
+  display: grid; place-items: center; margin: 0 auto 0.75rem;
+}
+.video .play::after {
+  content: ""; border-left: 18px solid var(--accent-ink);
+  border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px;
+}
+.video p { margin: 0; font-family: var(--f-display); font-size: var(--step--1); color: var(--muted); }
+
+/* Then / Now stubs */
+.stubs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 3rem; }
+.stub {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 1.1rem 1.2rem 1.2rem; min-width: 0;
+}
+.stub.now { border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+.stub h2 {
+  font-family: var(--f-display); font-size: var(--step--1); font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.2rem;
+}
+.stub.now h2 { color: var(--accent); }
+.stub .what { font-size: 0.95rem; color: var(--muted); margin: 0 0 0.9rem; line-height: 1.4; }
+.stub .big {
+  font-family: var(--f-data); font-weight: 500; font-size: var(--step-2);
+  font-variant-numeric: tabular-nums; color: var(--ochre); line-height: 1.1; margin: 0;
+}
+.stub .big small { font-size: 0.9rem; color: var(--muted); }
+.stub dl { margin: 0.9rem 0 0; display: grid; gap: 0.3rem; }
+.stub dl div { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.95rem; border-top: 1px solid var(--rule); padding-top: 0.35rem; }
+.stub dt { color: var(--muted); }
+.stub dd { margin: 0; font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+
+/* Story */
+.story h2 {
+  font-family: var(--f-display); font-weight: 700; font-size: var(--step-2);
+  line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; margin: 2.75rem 0 0.75rem;
+}
+.story p { margin: 0 0 1.1rem; }
+.pull {
+  margin: 1.75rem 0; padding: 0.25rem 0 0.25rem 1.1rem; border-left: 3px solid var(--ochre);
+  font-size: var(--step-1); line-height: 1.45; font-style: italic;
+}
+
+/* Ledger */
+.ledger { margin: 1.5rem 0 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.ledger-head {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 0.8rem 1rem; background: var(--tint); border-bottom: 1px solid var(--rule);
+  font-family: var(--f-display); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.ledger-head span:last-child { color: var(--muted); font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { padding: 0.55rem 1rem; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th {
+  font-family: var(--f-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule);
+}
+tbody td { border-bottom: 1px solid var(--rule); font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+tbody td:first-child { font-family: var(--f-body); }
+td .city { color: var(--muted); }
+tfoot td { font-family: var(--f-data); font-weight: 500; font-variant-numeric: tabular-nums; padding-block: 0.75rem; }
+tfoot td:last-child { color: var(--ochre); }
+.note { font-size: var(--step--1); color: var(--muted); margin-top: -0.5rem; }
+
+/* How it works */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0 0; }
+.fact { min-width: 0; border-top: 2px solid var(--ink); padding-top: 0.6rem; }
+.fact b { display: block; font-family: var(--f-data); font-weight: 500; font-size: var(--step-1); font-variant-numeric: tabular-nums; }
+.fact span { font-size: 0.92rem; color: var(--muted); line-height: 1.35; display: block; }
+
+/* Sign-up */
+.signup-band { background: var(--tint); margin-top: 3.5rem; padding-block: 3rem; border-top: 1px solid var(--rule); }
+.card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+.card h2 {
+  font-family: var(--f-display); font-weight: 800; font-size: var(--step-2);
+  line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; margin: 0 0 0.6rem;
+}
+.card > p { margin: 0 0 1.5rem; }
+form { display: grid; gap: 1rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { display: grid; gap: 0.35rem; min-width: 0; }
+label, legend {
+  font-family: var(--f-display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em;
+}
+label .opt { font-weight: 500; color: var(--muted); }
+input[type="text"], input[type="email"], input[type="tel"], select {
+  font: inherit; font-family: var(--f-body); font-size: 1rem;
+  width: 100%; padding: 0.7rem 0.8rem; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--bg); color: var(--ink);
+}
+input:focus-visible, select:focus-visible, button:focus-visible, .choice input:focus-visible + span {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.5rem; min-width: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choice span {
+  display: inline-block; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--rule);
+  background: var(--bg); font-size: 0.95rem; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+}
+.choice input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button[type="submit"] {
+  justify-self: start; font-family: var(--f-display); font-weight: 700; font-size: 1rem;
+  padding: 0.85rem 1.4rem; border-radius: 6px; border: 0; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink);
+}
+button[type="submit"]:hover { filter: brightness(1.08); }
+.error { color: #b3261e; font-size: 0.9rem; margin: 0; }
+:root[data-theme="dark"] .error { color: #f2a19a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .error { color: #f2a19a; } }
+.thanks { display: grid; gap: 0.5rem; }
+.thanks h3 { font-family: var(--f-display); font-size: var(--step-1); margin: 0; }
+.thanks p { margin: 0; }
+.talk { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 1rem; }
+.talk .contact { font-family: var(--f-data); font-variant-numeric: tabular-nums; user-select: all; }
+
+footer { padding-block: 2rem 3rem; }
+footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-height: 1.5; margin: 0; }
+
+@media (max-width: 560px) {
+  .stubs, .row { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Partner stories &middot; No. 1</p>
+    <h1>He sold his fourplex. Here's what happened next.</h1>
+    <div class="byline">
+      <img class="avatar" src="data:image/jpeg;base64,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" alt="Mike Turner" width="52" height="52">
+      <p><strong>Mike Turner</strong><br>Front Street Brokers &middot; Boise, Idaho</p>
+    </div>
+    <p class="lede">I asked KC, one of my investing partners, if I could share his story, because it shows you what I can do for my partners better than anything else. He said yes.</p>
+
+    <!-- VIDEO SPOT. On the live site, replace this block with the video embed. -->
+    <div class="video" role="img" aria-label="Video coming soon">
+      <div>
+        <div class="play" aria-hidden="true"></div>
+        <p>Video coming soon &middot; about 60 seconds</p>
+      </div>
+    </div>
+
+    <div class="stubs">
+      <section class="stub">
+        <h2>Then</h2>
+        <p class="what">A fourplex an hour from Boise</p>
+        <p class="big">~$2,000<small> /mo</small></p>
+        <dl>
+          <div><dt>Equity in it</dt><dd>$600,000</dd></div>
+          <div><dt>Return</dt><dd>~4%</dd></div>
+          <div><dt>His time</dt><dd>Plenty</dd></div>
+        </dl>
+      </section>
+      <section class="stub now">
+        <h2>Now</h2>
+        <p class="what">Ten homes, ten notes</p>
+        <p class="big">$5,377<small> /mo</small></p>
+        <dl>
+          <div><dt>Invested</dt><dd>$523,200</dd></div>
+          <div><dt>Return</dt><dd>12.3%</dd></div>
+          <div><dt>His time</dt><dd>None</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</header>
+
+<main class="story">
+  <div class="wrap">
+    <h2>Where KC started</h2>
+    <p>When I first talked with KC, he was a little worn out from trying to solve all the riddles that came with his fourplex, in a small town about an hour from Boise: lots of turnover, things breaking, tenants who quit paying, and the particular headache of a property that is out of town. Every fix meant either finding the right contractor who could actually get on the job, or driving out there himself to deal with it.</p>
+    <p>He also owned a self-storage facility in the Midwest. It ran smoothly for a while because it came with a long-time employee who knew the place inside and out. When that person left, the problems started and never really stopped.</p>
+    <p class="pull">People get into real estate to build wealth and security. What many of them end up with is a second job.</p>
+
+    <h2>The math that changed his mind</h2>
+    <p>KC had about $600,000 of equity in the fourplex. He had bought it with 1031 exchange money, on a deadline, and had reservations about it even then. When I asked what he was actually netting after all expenses, he told me it averaged around $2,000 a month. That is roughly a 4% return, before he counts his own time.</p>
+    <p>So I laid out a comparison. If he sold, he could take about a third of that money and earn about the same monthly income. Same number of doors, spread across four homes instead of one building. No furnace calls, no leaks, no turnover, and no checks to write for repairs. He would go from being the landlord to being the bank.</p>
+    <p>He was skeptical, as he should have been.</p>
+
+    <h2>The one real trade-off</h2>
+    <p>His equity was 1031 money, and a 1031 exchange has to roll into like-kind real property. A note on a manufactured home does not qualify. So KC decided to sell, pay the tax that year, and be free to put the money wherever it worked best.</p>
+    <p>Taxes showed up again later, when he sold the storage facility too. He sold it for about what he had paid for it and still owed a sizable tax bill, because the depreciation he had written off over the years had to be paid back. Depreciation recapture catches a lot of investors off guard.</p>
+
+    <h2>How we structured it</h2>
+    <p>We formed an LLC together, with KC's entity and mine as the two members. That LLC bought into four notes I already owned that were already performing. KC did not buy a plan or a projection. He bought into income streams I had already done the work to create.</p>
+
+    <div class="ledger">
+      <div class="ledger-head"><span>First four positions</span><span>August 2024</span></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Home</th><th>Rate</th><th>KC's capital</th><th>KC's monthly</th></tr></thead>
+          <tbody>
+            <tr><td>14** Flamingo <span class="city">Nampa</span></td><td>12.0%</td><td>$66,000</td><td>$683.31</td></tr>
+            <tr><td>2** Phaeton Ln <span class="city">Ontario</span></td><td>12.0%</td><td>$31,000</td><td>$335.17</td></tr>
+            <tr><td>3** W Cherry Ln <span class="city">Meridian</span></td><td>12.0%</td><td>$59,700</td><td>$614.98</td></tr>
+            <tr><td>6** Mallard Dr <span class="city">Ontario</span></td><td>12.0%</td><td>$43,000</td><td>$471.98</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td></td><td>$199,700</td><td>$2,105.44</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+    <p>That is $2,105 a month on $199,700, paid monthly by contract. About the same income the fourplex produced, on a third of the money, with none of the headaches.</p>
+
+    <h2>Two years later</h2>
+    <p>KC watched the payments show up every month, at the same amount, without a call from anyone. So he kept going. As I acquired new homes, he added to the partnership.</p>
+
+    <div class="ledger">
+      <div class="ledger-head"><span>KC's positions today</span><span>10 homes</span></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Home</th><th>Since</th><th>Rate</th><th>Capital</th><th>Monthly</th></tr></thead>
+          <tbody>
+            <tr><td>4** S Maple Grove <span class="city">Boise</span></td><td>Feb 2024</td><td>10.0%</td><td>$28,000</td><td>$245.00</td></tr>
+            <tr><td>14** Flamingo <span class="city">Nampa</span></td><td>Aug 2024</td><td>12.0%</td><td>$66,000</td><td>$683.31</td></tr>
+            <tr><td>2** Phaeton Ln <span class="city">Ontario</span></td><td>Aug 2024</td><td>12.0%</td><td>$31,000</td><td>$335.17</td></tr>
+            <tr><td>3** W Cherry Ln <span class="city">Meridian</span></td><td>Aug 2024</td><td>12.0%</td><td>$59,700</td><td>$614.98</td></tr>
+            <tr><td>6** Mallard Dr <span class="city">Ontario</span></td><td>Aug 2024</td><td>12.0%</td><td>$43,000</td><td>$471.98</td></tr>
+            <tr><td>12** Artesian Rd <span class="city">Eagle</span></td><td>Sep 2025</td><td>12.0%</td><td>$71,000</td><td>$713.60</td></tr>
+            <tr><td>5** Driftwood <span class="city">Boise</span></td><td>Sep 2025</td><td>12.0%</td><td>$38,500</td><td>$385.73</td></tr>
+            <tr><td>4** S Maple Grove <span class="city">Boise</span></td><td>Dec 2025</td><td>12.0%</td><td>$76,000</td><td>$783.03</td></tr>
+            <tr><td>22** Linden <span class="city">Caldwell</span></td><td>Jul 2026</td><td>12.0%</td><td>$45,000</td><td>$460.10</td></tr>
+            <tr><td>6** Joliet <span class="city">Caldwell</span></td><td>Jul 2026</td><td>12.0%</td><td>$65,000</td><td>$684.03</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td></td><td></td><td>$523,200</td><td>$5,377</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+    <p class="note">Street numbers are partly hidden for the borrowers' privacy.</p>
+    <p>Ten homes, ten households paying, $523,200 invested, $5,377 a month. That is a blended 12.3%, with one note at 10% because that borrower put 50% down on the purchase.</p>
+
+    <h2>What it means for KC</h2>
+    <p>KC and his wife, Karen, are at retirement age. They told me that beyond the strong return, what they really appreciate is predictable income that arrives every month, and the peace of mind that it is not all riding on one investment but spread across ten. If one borrower falls behind, nine others are still paying, and KC knows I am handling it, not him.</p>
+    <p>And KC is not done. He is now weighing converting some traditional IRA money to a self-directed Roth IRA, so he can acquire more notes with me and let that monthly income compound tax-free.</p>
+
+    <h2>How it works for my partners</h2>
+    <p>I acquire, renovate, and sell each home on terms, and I bring in one partner per home to fund the note. Managing these investments is my full-time work. I vet every buyer, service the loans, and keep eyes on every home, which is what makes the income truly passive for my partners.</p>
+    <p>Partners hold a recorded first-position interest, their monthly payment is set by contract, and I keep a share of every note, so I get paid the same way they do. No one is locked in for the life of a note. If a medical event or a life change calls for the capital, a partner can sell their position to another investor.</p>
+    <div class="facts">
+      <div class="fact"><b>40+</b><span>homes in my local portfolio</span></div>
+      <div class="fact"><b>$3.4M</b><span>in notes</span></div>
+      <div class="fact"><b>23 years</b><span>investing in real estate</span></div>
+    </div>
+  </div>
+</main>
+
+<section class="signup-band" id="first-look" aria-labelledby="signup-title">
+  <div class="wrap">
+    <div class="card">
+      <h2 id="signup-title">Get a first look at the next home that needs a partner</h2>
+      <p>I'm looking for a few more local partners like KC, people who are looking for a smarter way to invest. Leave your info and I'll send you the details of the next home as soon as it's ready for a partner.</p>
+
+      <form id="signup" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="first_name">First name</label>
+            <input type="text" id="first_name" name="first_name" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email_address" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="opt">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="city">Where do you live? <span class="opt">(city)</span></label>
+          <input type="text" id="city" name="city" autocomplete="address-level2">
+        </div>
+
+        <fieldset>
+          <legend>If you could earn a return like KC's, how much would you consider investing?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" id="amt-1" name="amount" value="Under $50,000"><span>Under $50,000</span></label>
+            <label class="choice"><input type="radio" id="amt-2" name="amount" value="$50,000 to $100,000"><span>$50,000 to $100,000</span></label>
+            <label class="choice"><input type="radio" id="amt-3" name="amount" value="Over $100,000"><span>Over $100,000</span></label>
+            <label class="choice"><input type="radio" id="amt-4" name="amount" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>When might you invest?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" id="time-1" name="timing" value="Ready now"><span>Ready now</span></label>
+            <label class="choice"><input type="radio" id="time-2" name="timing" value="Next 6 months"><span>Next 6 months</span></label>
+            <label class="choice"><input type="radio" id="time-3" name="timing" value="Just learning"><span>Just learning</span></label>
+          </div>
+        </fieldset>
+
+        <p class="error" id="form-error" hidden></p>
+        <button type="submit">Send me the first look</button>
+      </form>
+
+      <div class="thanks" id="thanks" hidden>
+        <h3 id="thanks-title">Thanks, you're on the list.</h3>
+        <p>I'll reach out when the next home is ready for a partner.</p>
+      </div>
+
+      <p class="talk">Rather just talk? Call or text me at <span class="contact">208-340-8399</span> or email <span class="contact">Mike@208invest.com</span>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>These are private investments involving risk, including possible loss of principal. KC's results are his own and are not a guarantee of future results. Shared with KC's permission.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // On the live site, set this to the Kit form ID. Left empty, the form only shows the thank-you (preview mode).
+  var KIT_FORM_ID = "10275505";
+
+  var form = document.getElementById("signup");
+  var err = document.getElementById("form-error");
+  var thanks = document.getElementById("thanks");
+
+  function val(name) {
+    var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('[name="' + name + '"]');
+    return el && el.type !== "radio" ? el.value.trim() : (el ? el.value : "");
+  }
+  function showThanks(name) {
+    form.hidden = true;
+    document.getElementById("thanks-title").textContent = name ? "Thanks, " + name + ". You're on the list." : "Thanks, you're on the list.";
+    thanks.hidden = false;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    var name = val("first_name");
+    var email = val("email_address");
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      err.textContent = "Please add your first name and a valid email so I can send you the next home.";
+      err.hidden = false;
+      return;
+    }
+    if (!KIT_FORM_ID) { showThanks(name); return; }
+
+    var data = new FormData();
+    data.append("email_address", email);
+    data.append("first_name", name);
+    data.append("fields[phone_1]", val("phone"));
+    data.append("fields[city]", val("city"));
+    data.append("fields[investment_amount]", val("amount"));
+    data.append("fields[investment_timing]", val("timing"));
+    data.append("fields[lead_source]", "KC story page");
+
+    fetch("https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions", {
+      method: "POST", body: data, headers: { "Accept": "application/json" }
+    }).then(function (r) {
+      if (!r.ok) throw new Error("status " + r.status);
+      showThanks(name);
+    }).catch(function () {
+      err.textContent = "That didn't go through. Please try again, or call or text me at 208-340-8399.";
+      err.hidden = false;
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

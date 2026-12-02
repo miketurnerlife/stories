@@ -465,6 +465,7 @@ footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-hei
     data.append("fields[investment_amount]", val("amount"));
     data.append("fields[investment_timing]", val("timing"));
     data.append("fields[lead_source]", "KC story page");
+    data.append("tags[]", "26780911"); // Partner Story Lead
 
     fetch("https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions", {
       method: "POST", body: data, headers: { "Accept": "application/json" }

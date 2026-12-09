@@ -213,6 +213,8 @@ button[type="submit"]:hover { filter: brightness(1.08); }
 .thanks { display: grid; gap: 0.5rem; }
 .thanks h3 { font-family: var(--f-display); font-size: var(--step-1); margin: 0; }
 .thanks p { margin: 0; }
+.thanks form { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.opt-note { color: var(--muted); font-size: 0.95rem; }
 .talk { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 1rem; }
 .talk .contact { font-family: var(--f-data); font-variant-numeric: tabular-nums; user-select: all; }
 
@@ -225,6 +227,19 @@ footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-hei
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<script>
+  // Google Analytics 4. Paste the Measurement ID (G-XXXXXXX) to turn tracking on.
+  var GA_ID = "";
+  if (GA_ID) {
+    var gs = document.createElement("script"); gs.async = true;
+    gs.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(gs);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", GA_ID);
+  }
+</script>
 </head>
 <body>
 
@@ -335,12 +350,15 @@ footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-hei
 
     <h2>How it works for my partners</h2>
     <p>I acquire, renovate, and sell each home on terms, and I bring in one partner per home to fund the note. Managing these investments is my full-time work. I vet every buyer, service the loans, and keep eyes on every home, which is what makes the income truly passive for my partners.</p>
-    <p>Partners hold a recorded first-position interest, their monthly payment is set by contract, and I keep a share of every note, so I get paid the same way they do. No one is locked in for the life of a note. If a medical event or a life change calls for the capital, a partner can sell their position to another investor.</p>
+    <p>Partners hold a recorded first-position interest, their monthly payment is set by contract, and I keep a share of every note, so I get paid the same way they do.</p>
     <div class="facts">
       <div class="fact"><b>40+</b><span>homes in my local portfolio</span></div>
       <div class="fact"><b>$3.4M</b><span>in notes</span></div>
       <div class="fact"><b>23 years</b><span>investing in real estate</span></div>
     </div>
+
+    <h2>What if I need my money back?</h2>
+    <p>This is the question I hear most, and it's a fair one. A note can run for decades, but your money is not locked in for the life of it. If a medical event or a life change calls for the capital, you can sell your position to another investor.</p>
   </div>
 </main>
 
@@ -348,7 +366,7 @@ footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-hei
   <div class="wrap">
     <div class="card">
       <h2 id="signup-title">Get a first look at the next home that needs a partner</h2>
-      <p>I'm looking for a few more local partners like KC, people who are looking for a smarter way to invest. Leave your info and I'll send you the details of the next home as soon as it's ready for a partner.</p>
+      <p>I'm looking for a few more local partners like KC, people who are looking for a smarter way to invest. Leave your name and email and I'll send you the details of the next home as soon as it's ready for a partner. No obligation, and no sales calls.</p>
 
       <form id="signup" novalidate>
         <div class="row">
@@ -366,30 +384,6 @@ footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-hei
           <input type="tel" id="phone" name="phone" autocomplete="tel">
         </div>
 
-        <div class="field">
-          <label for="city">Where do you live? <span class="opt">(city)</span></label>
-          <input type="text" id="city" name="city" autocomplete="address-level2">
-        </div>
-
-        <fieldset>
-          <legend>If you could earn a return like KC's, how much would you consider investing?</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" id="amt-1" name="amount" value="Under $50,000"><span>Under $50,000</span></label>
-            <label class="choice"><input type="radio" id="amt-2" name="amount" value="$50,000 to $100,000"><span>$50,000 to $100,000</span></label>
-            <label class="choice"><input type="radio" id="amt-3" name="amount" value="Over $100,000"><span>Over $100,000</span></label>
-            <label class="choice"><input type="radio" id="amt-4" name="amount" value="Not sure yet"><span>Not sure yet</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>When might you invest?</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" id="time-1" name="timing" value="Ready now"><span>Ready now</span></label>
-            <label class="choice"><input type="radio" id="time-2" name="timing" value="Next 6 months"><span>Next 6 months</span></label>
-            <label class="choice"><input type="radio" id="time-3" name="timing" value="Just learning"><span>Just learning</span></label>
-          </div>
-        </fieldset>
-
         <p class="error" id="form-error" hidden></p>
         <button type="submit">Send me the first look</button>
       </form>
@@ -397,6 +391,28 @@ footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-hei
       <div class="thanks" id="thanks" hidden>
         <h3 id="thanks-title">Thanks, you're on the list.</h3>
         <p>I'll reach out when the next home is ready for a partner.</p>
+        <form id="details" novalidate>
+          <p class="opt-note">Optional: two quick answers help me send you the right home.</p>
+          <fieldset>
+            <legend>If you could earn a return like KC's, how much would you consider investing?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="amount" value="Under $50,000"><span>Under $50,000</span></label>
+              <label class="choice"><input type="radio" name="amount" value="$50,000 to $100,000"><span>$50,000 to $100,000</span></label>
+              <label class="choice"><input type="radio" name="amount" value="Over $100,000"><span>Over $100,000</span></label>
+              <label class="choice"><input type="radio" name="amount" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>When might you invest?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="timing" value="Ready now"><span>Ready now</span></label>
+              <label class="choice"><input type="radio" name="timing" value="Next 6 months"><span>Next 6 months</span></label>
+              <label class="choice"><input type="radio" name="timing" value="Just learning"><span>Just learning</span></label>
+            </div>
+          </fieldset>
+          <button type="submit">Save my answers</button>
+        </form>
+        <p id="details-done" hidden>Got it, thank you.</p>
       </div>
 
       <p class="talk">Rather just talk? Call or text me at <span class="contact">208-213-8808</span> or email <span class="contact">Mike@208invest.com</span>.</p>
@@ -418,10 +434,38 @@ footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-hei
   var form = document.getElementById("signup");
   var err = document.getElementById("form-error");
   var thanks = document.getElementById("thanks");
+  var details = document.getElementById("details");
+  var detailsDone = document.getElementById("details-done");
+  var savedEmail = "", savedName = "";
 
-  function val(name) {
-    var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('[name="' + name + '"]');
-    return el && el.type !== "radio" ? el.value.trim() : (el ? el.value : "");
+  var qs = new URLSearchParams(location.search);
+  var src = qs.get("utm_source") || "";
+  function track(ev, extra) {
+    try { if (window.gtag) gtag("event", ev, { story: "kc", source: src || "(none)", detail: extra || "" }); } catch (e) {}
+  }
+  var band = document.getElementById("first-look");
+  if (band && "IntersectionObserver" in window) {
+    var seen = false;
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting && !seen) { seen = true; track("form_seen"); obs.disconnect(); } });
+    }, { threshold: 0.3 }).observe(band);
+  }
+  var videoEl = document.querySelector(".video video");
+  if (videoEl) { var played = false; videoEl.addEventListener("play", function () { if (!played) { played = true; track("video_play"); } }); }
+
+  function val(f, name) {
+    var el = f.querySelector('[name="' + name + '"]:checked') || f.querySelector('[name="' + name + '"]');
+    if (!el) return "";
+    if (el.type === "radio") return el.checked ? el.value : "";
+    return el.value.trim();
+  }
+  function post(fields) {
+    var data = new FormData();
+    Object.keys(fields).forEach(function (k) { data.append(k, fields[k]); });
+    data.append("referrer", location.href);
+    return fetch("https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions", {
+      method: "POST", body: data, headers: { "Accept": "application/json" }
+    }).then(function (r) { if (!r.ok) throw new Error("status " + r.status); });
   }
   function showThanks(name) {
     form.hidden = true;
@@ -432,34 +476,44 @@ footer p { font-size: 0.82rem; color: var(--muted); font-style: italic; line-hei
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     err.hidden = true;
-    var name = val("first_name");
-    var email = val("email_address");
+    var name = val(form, "first_name");
+    var email = val(form, "email_address");
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       err.textContent = "Please add your first name and a valid email so I can send you the next home.";
       err.hidden = false;
       return;
     }
+    savedEmail = email; savedName = name;
     if (!KIT_FORM_ID) { showThanks(name); return; }
-
-    var data = new FormData();
-    data.append("email_address", email);
-    data.append("first_name", name);
-    data.append("fields[phone_1]", val("phone"));
-    data.append("fields[city]", val("city"));
-    data.append("fields[investment_amount]", val("amount"));
-    data.append("fields[investment_timing]", val("timing"));
-    data.append("fields[lead_source]", "KC story page");
-    data.append("tags[]", "26780911"); // Partner Story Lead
-
-    fetch("https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions", {
-      method: "POST", body: data, headers: { "Accept": "application/json" }
-    }).then(function (r) {
-      if (!r.ok) throw new Error("status " + r.status);
+    post({
+      "email_address": email,
+      "first_name": name,
+      "fields[phone_1]": val(form, "phone"),
+      "fields[lead_source]": "KC story page" + (src ? " (" + src + ")" : ""),
+      "tags[]": "26780911" // Partner Story Lead
+    }).then(function () {
+      track("sign_up", src);
       showThanks(name);
     }).catch(function () {
+      track("signup_error");
       err.textContent = "That didn't go through. Please try again, or call or text me at 208-213-8808.";
       err.hidden = false;
     });
+  });
+
+  details.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var amount = val(details, "amount"), timing = val(details, "timing");
+    function done() { details.hidden = true; detailsDone.hidden = false; }
+    if (!amount && !timing) { done(); return; }
+    if (!KIT_FORM_ID || !savedEmail) { done(); return; }
+    post({
+      "email_address": savedEmail,
+      "first_name": savedName,
+      "fields[investment_amount]": amount,
+      "fields[investment_timing]": timing
+    }).then(function () { track("details", amount + " / " + timing); done(); })
+      .catch(function () { done(); });
   });
 })();
 </script>
